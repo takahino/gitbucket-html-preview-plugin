@@ -1,0 +1,9 @@
+@(repository: gitbucket.core.service.RepositoryService.RepositoryInfo, branch: String, filePath: List[String])(implicit context: gitbucket.core.controller.Context)
+@import gitbucket.core.view.helpers
+@* allow-same-originは付与しない。付与するとプレビュー内スクリプトが
+   GitBucket本体と同一オリジン扱いになり、Cookie等へアクセス可能になってしまう。 *@
+<iframe class="html-preview-frame"
+        sandbox="allow-scripts"
+        src="@helpers.url(repository)/html-preview/@helpers.encodeRefName((branch :: filePath).mkString("/"))"
+        style="width:100%; min-height:480px; border:1px solid #ddd;">
+</iframe>
