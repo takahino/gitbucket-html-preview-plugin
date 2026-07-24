@@ -27,6 +27,15 @@
 - プレビュー対象のHTMLファイル自体のみを配信します。同一ディレクトリの隣接CSS/JS/画像ファイルへの相対参照（`<link>`, `<script src="./x.js">` 等）は解決されません。
 - Git LFSで管理されたHTMLファイルには対応していません。
 
+## リリース手順（メンテナ向け）
+
+`build.sbt` の `version` を更新してコミットし、`vX.Y.Z` 形式のタグをpushすると、GitHub Actions（`.github/workflows/release.yml`）が `sbt assembly` でjarをビルドし、GitHub Releaseに自動添付します。
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
 ## ライセンス
 
 [Apache License 2.0](./LICENSE)
