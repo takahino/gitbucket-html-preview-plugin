@@ -20,6 +20,6 @@ jobs:
       - name: Assemble
         run: sbt assembly
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: target/scala-2.13/gitbucket-html-preview-plugin-*.jar
